@@ -1,6 +1,7 @@
 import { NavigationContainer } from '@react-navigation/native';
-import { StyleSheet, Text, TextInput, View , Button, Image  } from 'react-native';
-import { useState } from 'react';
+import { StyleSheet, Text, TextInput, View , Button, Image, ScrollView,SafeAreaView  } from 'react-native';
+import { useState ,useRef,useEffect} from 'react';
+import { Animated } from 'react-native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
 
@@ -20,16 +21,43 @@ export default function App() {
  );
 };
 
-function MainScreen({navigation}){
- const [Name,setName]=useState('')
- const [Surname,setSurname]= useState('')
+// Animation Component
+const FadeInView = (props:any) => {
+  const fadeAnim = useRef(new Animated.Value(0)).current
+
+  useEffect (() => {
+    Animated.timing(
+      fadeAnim, {
+        toValue:1,
+        duration:3000,
+        useNativeDriver:false
+      }
+    ).start();
+  }, [fadeAnim]);
+
+  return ( 
+    <Animated.View style = {{
+      ...props.style,
+      opacity: fadeAnim,
+    }} >
+        {props.children}
+    </Animated.View>
+  );
+};
+
+function MainScreen({navigation}:any){
+ const [Name,setName]=useState('');
+ const [Surname,setSurname]= useState('');
+ const [Error, setError] = useState('');
+
  console.log("App Starting up")
 
 
   return (
     
     <View>
-
+        <SafeAreaView>
+          <ScrollView>
       <View style={styles.mainPicture} >
 
 
@@ -45,30 +73,53 @@ function MainScreen({navigation}){
                 
                 />
       </View>
+
+      <View style={styles.InputFlex}>
       <Text style={styles.HeadingText}>Enter Surname:</Text>
       <TextInput style={styles.InputBoxs}
                placeholder="Surname"
                onChangeText={newText=>setSurname(newText)}
 
               />
+      </View>
       <Button title='Add User' 
               onPress={()=>{
                navigation.navigate('ViewDetails')
               console.log("The user name is:" + Name + "Surname" + Surname)}}
-                
-              />
+               />
+
+    </FadeInView>    
+      </ScrollView>
+      </SafeAreaView>
+       
     </View>
     
 
   );
 }
-function ViewDetails() {
+function ViewDetails({navigate,route}:any) {
+   const NameGet = route.params.NameSend ;
+  const SurnameGet = route.params.SurnameSend
+  // When outside return section you can use single-line comments
+
+  /* you can also use multi-line comments
+  This is an example.
+  Use it frequently as it will help you to know and understand
+  the different sections of your code.  
+   */
+
   return(
-    <View style= {{flex:1,alignItems:'center',justifyContent:'center'}}>
-    <Text>Name :### Surname:###</Text>
+    <View style= {{flex:1,
+    alignItems:'center',
+    justifyContent:'center'
+    backgroundColor:'purple'}}>
+      <Text style={{fontSize:34,color:'white'}}>
+    Name: {NameGet} Surname: {SurnameGet} </Text>
+
     </View>
   );
 };
+
 const styles = StyleSheet.create({
    welcomeText:{
     paddingTop:40,
@@ -104,5 +155,11 @@ const styles = StyleSheet.create({
   HeadingText:{
     fontSize:32
   },
+   red:{
+    color: 'red',
+    fontWeight: 'bold',
+    fontSize: 26,
+    textAlign: 'center'
+  }
   
 });
