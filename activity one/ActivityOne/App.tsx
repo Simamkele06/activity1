@@ -42,7 +42,7 @@ const FadeInView = (props:any) => {
     }} >
         {props.children}
     </Animated.View>
-  );
+  );0
 };
 
 function MainScreen({navigation}:any){
@@ -56,6 +56,8 @@ function MainScreen({navigation}:any){
   return (
     
     <View>
+       
+      
         <SafeAreaView>
           <ScrollView>
       <View style={styles.mainPicture} >
@@ -65,7 +67,7 @@ function MainScreen({navigation}:any){
          source={require('./img/Reanative.png')}/>
       </View>
       <Text style={styles.welcomeText}> welcome your React App!</Text>
-      <View style={StyleSheet.InputFlex}>
+      <View style={styles.InputFlex}>
       <Text style={styles.HeadingText}>Enter Name:</Text>
       <TextInput style={styles.InputBoxs} 
                 placeholder="First Name"
@@ -88,7 +90,7 @@ function MainScreen({navigation}:any){
               console.log("The user name is:" + Name + "Surname" + Surname)}}
                />
 
-    </FadeInView>    
+        
       </ScrollView>
       </SafeAreaView>
        
@@ -111,7 +113,7 @@ function ViewDetails({navigate,route}:any) {
   return(
     <View style= {{flex:1,
     alignItems:'center',
-    justifyContent:'center'
+    justifyContent:'center',
     backgroundColor:'purple'}}>
       <Text style={{fontSize:34,color:'white'}}>
     Name: {NameGet} Surname: {SurnameGet} </Text>
